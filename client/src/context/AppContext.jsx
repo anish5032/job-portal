@@ -7,7 +7,17 @@ export const AppContextProvider=(props)=>{
 
     const [user,setUser]=useState(null)
     const navigate=useNavigate();
-    const values={user,setUser,navigate}
+    const [searchFilter,setSearchFilter]=useState({
+        title:'',
+        location:''
+    })
+    const [isSearched,setIsSearched]=useState(false)
+
+    const values={
+        user,setUser,navigate,
+        searchFilter,setSearchFilter,
+        isSearched,setIsSearched,
+    }
 
     return (<AppContext.Provider value={values}>
         {props.children}
