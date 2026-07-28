@@ -1,5 +1,6 @@
-import { useState,useContext,createContext } from "react"
+import { useState,useContext,createContext, useEffect } from "react"
 import {useNavigate} from "react-router-dom"
+import { jobsData } from "../assets/assets"
 
 export const AppContext= createContext() 
 
@@ -12,12 +13,23 @@ export const AppContextProvider=(props)=>{
         location:''
     })
     const [isSearched,setIsSearched]=useState(false)
+    const [jobs,setJobs]=useState([])
+
+    const fetchJobs=async ()=>{
+        setJobs(jobsData)
+    }
+
+    useEffect(()=>{
+        fetchJobs()
+    },[])
 
     const values={
         user,setUser,navigate,
         searchFilter,setSearchFilter,
         isSearched,setIsSearched,
+        jobs,setJobs
     }
+
 
     return (<AppContext.Provider value={values}>
         {props.children}
