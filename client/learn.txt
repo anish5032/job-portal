@@ -1,2 +1,9 @@
-Filtering
+Filtering(filter and map function)
 AppContext
+Auth
+dangerouslySetInnerHTML
+
+
+new pkgs:
+k-convert
+moment
